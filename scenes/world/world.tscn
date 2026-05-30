@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bfm8qvtw4n1jr"]
+
+[ext_resource type="PackedScene" uid="uid://cvrdmrtxeu0iu" path="res://scenes/world/rooms/room_1.tscn" id="1_sl2e5"]
+[ext_resource type="PackedScene" uid="uid://cp2h1w8mrp05v" path="res://scenes/entities/player.tscn" id="2_1fp7r"]
+
+[sub_resource type="Environment" id="Environment_sl2e5"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(1, 1, 1, 1)
+fog_light_energy = 0.6
+
+[node name="world" type="Node3D" unique_id=1334298077]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1206306424]
+environment = SubResource("Environment_sl2e5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1072537237]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="room_1" parent="." unique_id=550741852 instance=ExtResource("1_sl2e5")]
+
+[node name="player" parent="." unique_id=480657344 instance=ExtResource("2_1fp7r")]

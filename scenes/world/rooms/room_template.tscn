@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://bgygy548gjagb"]
+
+[ext_resource type="Texture2D" uid="uid://dpp7lv88l51hg" path="res://assets/sprites/default/default_floor_1.png" id="1_8ecj2"]
+[ext_resource type="Script" uid="uid://cmfmwvccu2ftc" path="res://scenes/world/rooms/room_template.gd" id="1_vlwq7"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_251wl"]
+size = Vector2(30, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vlwq7"]
+shading_mode = 0
+albedo_texture = ExtResource("1_8ecj2")
+uv1_scale = Vector3(15, 15, 15)
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_251wl"]
+size = Vector3(30, 0.01, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ecj2"]
+shading_mode = 0
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_251wl"]
+shading_mode = 0
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8ecj2"]
+size = Vector2(30, 30)
+orientation = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ecj2"]
+size = Vector3(29, 30, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vlwq7"]
+size = Vector3(30, 30, 0.5)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vlwq7"]
+size = Vector2(30, 30)
+orientation = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jh12e"]
+size = Vector2(30, 30)
+orientation = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jqcbs"]
+size = Vector2(30, 30)
+orientation = 0
+
+[node name="room_template" type="Node3D" unique_id=550741852]
+script = ExtResource("1_vlwq7")
+
+[node name="floor" type="MeshInstance3D" parent="." unique_id=1268093018]
+mesh = SubResource("PlaneMesh_251wl")
+surface_material_override/0 = SubResource("StandardMaterial3D_vlwq7")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="floor" unique_id=1597959899]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor/StaticBody3D" unique_id=1448765728]
+shape = SubResource("BoxShape3D_251wl")
+
+[node name="ceiling" type="MeshInstance3D" parent="." unique_id=1240572481]
+transform = Transform3D(-1, -8.940697e-08, 0, 8.940697e-08, -1, 0, 0, 0, 1, 0, 20, 0)
+material_overlay = SubResource("StandardMaterial3D_8ecj2")
+mesh = SubResource("PlaneMesh_251wl")
+
+[node name="wall_1" type="MeshInstance3D" parent="." unique_id=1886203992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -15)
+material_overlay = SubResource("StandardMaterial3D_251wl")
+mesh = SubResource("PlaneMesh_8ecj2")
+
+[node name="wall_1_detect" type="Area3D" parent="wall_1" unique_id=1527333150]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall_1/wall_1_detect" unique_id=788206178]
+shape = SubResource("BoxShape3D_8ecj2")
+debug_color = Color(0, 0, 0, 1)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall_1" unique_id=1341628774]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall_1/StaticBody3D" unique_id=1890435915]
+shape = SubResource("BoxShape3D_vlwq7")
+
+[node name="wall_2" type="MeshInstance3D" parent="." unique_id=1653390882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 10, 0)
+material_overlay = SubResource("StandardMaterial3D_251wl")
+mesh = SubResource("PlaneMesh_vlwq7")
+
+[node name="wall_2_detect" type="Area3D" parent="wall_2" unique_id=1548466868]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall_2/wall_2_detect" unique_id=1710106862]
+shape = SubResource("BoxShape3D_8ecj2")
+debug_color = Color(0, 0, 0, 1)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall_2" unique_id=469839097]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall_2/StaticBody3D" unique_id=1012284857]
+shape = SubResource("BoxShape3D_vlwq7")
+
+[node name="wall_3" type="MeshInstance3D" parent="." unique_id=363490904]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 10, 15)
+material_overlay = SubResource("StandardMaterial3D_251wl")
+mesh = SubResource("PlaneMesh_jh12e")
+
+[node name="wall_3_detect" type="Area3D" parent="wall_3" unique_id=183884984]
+transform = Transform3D(-0.99999994, 0, -6.158884e-08, 0, 1, 0, 6.158884e-08, 0, -0.99999994, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall_3/wall_3_detect" unique_id=465648867]
+shape = SubResource("BoxShape3D_8ecj2")
+debug_color = Color(0, 0, 0, 1)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall_3" unique_id=952776989]
+transform = Transform3D(-0.99999994, 0, -6.158884e-08, 0, 1, 0, 6.158884e-08, 0, -0.99999994, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall_3/StaticBody3D" unique_id=511432108]
+shape = SubResource("BoxShape3D_vlwq7")
+
+[node name="wall_4" type="MeshInstance3D" parent="." unique_id=2100323581]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15, 10, 0)
+material_overlay = SubResource("StandardMaterial3D_251wl")
+mesh = SubResource("PlaneMesh_jqcbs")
+
+[node name="wall_4_detect" type="Area3D" parent="wall_4" unique_id=15328587]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall_4/wall_4_detect" unique_id=330758537]
+shape = SubResource("BoxShape3D_8ecj2")
+debug_color = Color(0, 0, 0, 1)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall_4" unique_id=2071667931]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall_4/StaticBody3D" unique_id=728133339]
+shape = SubResource("BoxShape3D_vlwq7")
+
+[node name="player_spawn" type="Marker3D" parent="." unique_id=646198215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
+
+[connection signal="body_entered" from="wall_1/wall_1_detect" to="." method="switch_room"]
+[connection signal="body_entered" from="wall_2/wall_2_detect" to="." method="switch_room"]
+[connection signal="body_entered" from="wall_3/wall_3_detect" to="." method="switch_room"]
+[connection signal="body_entered" from="wall_4/wall_4_detect" to="." method="switch_room"]

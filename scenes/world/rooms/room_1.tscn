@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cvrdmrtxeu0iu"]
+
+[ext_resource type="PackedScene" uid="uid://bgygy548gjagb" path="res://scenes/world/rooms/room_template.tscn" id="1_yjkwp"]
+[ext_resource type="Texture2D" uid="uid://cw6hha6vomqqi" path="res://assets/sprites/default/default_ceiling_1.png" id="2_jewdf"]
+[ext_resource type="Texture2D" uid="uid://na2babilceu1" path="res://assets/sprites/default/default_wall_1.png" id="3_utue1"]
+[ext_resource type="Texture2D" uid="uid://cv6xc2p33i48w" path="res://assets/sprites/default/default_wall_2.png" id="4_r6atp"]
+[ext_resource type="Texture2D" uid="uid://bj6l8jejhljj0" path="res://assets/sprites/default/default_wall_3.png" id="5_84714"]
+[ext_resource type="Texture2D" uid="uid://cdyynhhlmviqi" path="res://assets/sprites/default/default_wall_4.png" id="6_rn5eb"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_utue1"]
+size = Vector2(30, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yn1vy"]
+shading_mode = 0
+albedo_texture = ExtResource("2_jewdf")
+uv1_scale = Vector3(15, 15, 15)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_58ove"]
+shading_mode = 0
+albedo_texture = ExtResource("3_utue1")
+uv1_scale = Vector3(15, 15, 15)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lrkiq"]
+shading_mode = 0
+albedo_texture = ExtResource("4_r6atp")
+uv1_scale = Vector3(15, 15, 15)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ht3fh"]
+shading_mode = 0
+albedo_texture = ExtResource("5_84714")
+uv1_scale = Vector3(15, 15, 15)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ekem7"]
+shading_mode = 0
+albedo_texture = ExtResource("6_rn5eb")
+uv1_scale = Vector3(15, 15, 15)
+texture_filter = 0
+
+[node name="room_1" unique_id=550741852 instance=ExtResource("1_yjkwp")]
+
+[node name="floor" parent="." index="0" unique_id=1268093018]
+mesh = SubResource("PlaneMesh_utue1")
+
+[node name="ceiling" parent="." index="1" unique_id=1240572481]
+surface_material_override/0 = SubResource("StandardMaterial3D_yn1vy")
+
+[node name="wall_1" parent="." index="2" unique_id=1886203992]
+surface_material_override/0 = SubResource("StandardMaterial3D_58ove")
+
+[node name="wall_2" parent="." index="3" unique_id=1653390882]
+surface_material_override/0 = SubResource("StandardMaterial3D_lrkiq")
+
+[node name="wall_3" parent="." index="4" unique_id=363490904]
+surface_material_override/0 = SubResource("StandardMaterial3D_ht3fh")
+
+[node name="wall_4" parent="." index="5" unique_id=2100323581]
+surface_material_override/0 = SubResource("StandardMaterial3D_ekem7")

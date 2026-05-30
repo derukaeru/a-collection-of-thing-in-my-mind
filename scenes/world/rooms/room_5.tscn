@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ddwdb5a2bjypi"]
+
+[ext_resource type="PackedScene" uid="uid://bgygy548gjagb" path="res://scenes/world/rooms/room_template.tscn" id="1_1s4cv"]
+
+[node name="room_5" unique_id=550741852 instance=ExtResource("1_1s4cv")]
