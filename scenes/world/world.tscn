@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfm8qvtw4n1jr"]
 
-[ext_resource type="PackedScene" uid="uid://cvrdmrtxeu0iu" path="res://scenes/world/rooms/room_1.tscn" id="1_sl2e5"]
+[ext_resource type="PackedScene" uid="uid://cvrdmrtxeu0iu" path="res://scenes/world/rooms/day_1/room_1.tscn" id="1_sl2e5"]
 [ext_resource type="PackedScene" uid="uid://cp2h1w8mrp05v" path="res://scenes/entities/player.tscn" id="2_1fp7r"]
 
 [sub_resource type="Environment" id="Environment_sl2e5"]
